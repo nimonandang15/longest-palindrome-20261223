@@ -29,13 +29,13 @@ function longestInLine(data: Buffer, start: number, end: number): number {
     }
     d[i] = k;
     if (2 * k - 1 > best) best = 2 * k - 1;
+    // A whole-line palindrome cannot be beaten by either parity.
+    if (best === n) return best;
     if (i + k - 1 > right) {
       left = i - k + 1;
       right = i + k - 1;
     }
   }
-  // An even palindrome is at most n (n even) or n - 1 (n odd) long.
-  if (best === n || (n % 2 === 1 && best === n - 1)) return best;
 
   // Even-length palindromes: d[i] is the radius count around the gap
   // before i, so the palindrome length there is 2 * d[i].
@@ -52,6 +52,7 @@ function longestInLine(data: Buffer, start: number, end: number): number {
     }
     d[i] = k;
     if (2 * k > best) best = 2 * k;
+    if (best >= n - (n % 2)) break;
     if (i + k - 1 > right) {
       left = i - k;
       right = i + k - 1;
